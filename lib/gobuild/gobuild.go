@@ -230,7 +230,7 @@ func (s *S3Cache) maybePutObject(ctx context.Context, outputID, diskPath, etag s
 		gocache.Logf(ctx, "[s3] put object %s: %v", outputID, err)
 		return fi.ModTime(), err
 	}
-	if written {
+	if !written {
 		s.putS3Found.Add(1)
 		return fi.ModTime(), nil // already present and matching
 	}
