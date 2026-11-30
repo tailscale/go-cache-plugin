@@ -116,9 +116,9 @@ func (c *Client) Put(ctx context.Context, key string, data io.Reader) error {
 	return err
 }
 
-// Get returns the contents of the specified key from S3. On success, the
-// returned reader contains the contents of the object, and the caller must
-// close the reader when finished.
+// Get returns the contents and content length (in bytes) of the specified key
+// from S3. On success, the returned reader contains the contents of the
+// object, and the caller must close the reader when finished.
 //
 // If the key is not found, the resulting error satisfies [fs.ErrNotExist].
 func (c *Client) Get(ctx context.Context, key string) (io.ReadCloser, int64, error) {
